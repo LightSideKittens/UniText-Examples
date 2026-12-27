@@ -1,9 +1,11 @@
-# UniText for Unity · Three C# recipes
+# UniText for Unity · Examples and feature reference
 
 **[Explore the full interactive WebGL demo →](https://unity.lightside.media/en/unitext/demo)**<br>
 Try the engine in your browser, edit a line and inspect the markup. [Jump to a specific feature](#explore-the-webgl-demo).
 
-This repository answers three implementation questions. Each scene isolates one technique from a larger UI. The browser showcase has its own scenes and art. You can **read the code and watch these recordings without installing anything**. To [run the scenes](#run-in-unity), install UniText 3.52.0 or its [30-day trial](https://unity.lightside.media/en/unitext/free-trial).
+**[Browse 82 tasks and 32 C# methods](Reference/README.md)** · [Open the C# file](Reference/UniTextRecipes.cs) · [JSON index](Reference/features.json)
+
+The [developer reference](Reference/README.md) connects tasks to specific guides, API types and WebGL variants. The three runnable scenes below isolate individual techniques from a larger UI. The browser showcase has its own scenes and art. You can **read the code and watch these recordings without installing anything**. To [run the scenes](#run-in-unity), install UniText 3.52.0 or its [30-day trial](https://unity.lightside.media/en/unitext/free-trial).
 
 ## 1. How do I animate part of a line and type out the next one?
 
@@ -64,9 +66,9 @@ The recording replays input events in Unity to show the field states. It does no
 2. [Download the ZIP](https://github.com/LightSideKittens/UniText-Examples/archive/refs/heads/main.zip). Copy the contents of its `Assets` folder into your project’s `Assets` folder. Include the .meta files and the Art folder.
 3. In `Assets/UniTextExamples`, open one scene and press **Play**. The UI is created at runtime. An empty scene view before Play is expected. Use a landscape Game view such as 16:10.
 
-[Panel.cs](Assets/UniTextExamples/Panel.cs) handles the artwork, fonts, Canvas and shared UI. Start with the script named after the scene to see the UniText behavior. The code snippets above assume a configured label and the `LightSide` namespace.
+[Panel.cs](Assets/UniTextExamples/Panel.cs) handles the artwork, fonts, Canvas and shared UI. Start with the script named after the scene to see the UniText behavior. The code snippets above assume a configured label and the `LightSide` namespace. [Browse all 32 methods by task](Reference/README.md) without importing the example scenes.
 
-**Compatibility.** Windows Editor, Unity 2022.3.62f3 and 6000.6.5f1 with UniText 3.52.0. The examples are independent scenes, not a complete Unity project. No engine binaries or registry keys are included.
+**Compatibility.** Windows Editor, Unity 2022.3.62f3 and 6000.6.5f1 with UniText 3.52.0. Only the three scenes and their assets belong in Assets by default. The optional Reference folder holds methods you can copy separately. No engine binaries or registry keys are included.
 
 ## Explore the WebGL demo
 

@@ -8,3 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 verify.py
+      - run: python3 sync_reference.py --check

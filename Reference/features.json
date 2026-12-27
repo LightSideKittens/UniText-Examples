@@ -1,0 +1,1382 @@
+{
+  "product": "UniText",
+  "schema": 1,
+  "reviewedVersion": "3.52.0",
+  "latestDocs": "v3.52.0",
+  "reviewed": "2026-12-27",
+  "reference": "https://unity.lightside.media/unitext/features",
+  "trial": "https://unity.lightside.media/en/unitext/free-trial",
+  "pricing": "https://unity.lightside.media/en/unitext/pricing",
+  "sourceExamples": "https://github.com/LightSideKittens/UniText-Examples",
+  "metrics": {
+    "BaseModifier": 87,
+    "InputBehavior": 27,
+    "RevealHandler": 24,
+    "ParseRule": 25,
+    "types": 722
+  },
+  "groups": [
+    {
+      "id": "setup",
+      "title": "Start a project",
+      "summary": "Choose a renderer for each surface and keep a common text model.",
+      "stage": "Author"
+    },
+    {
+      "id": "languages",
+      "title": "Languages and scripts",
+      "summary": "Shape text, resolve direction and pick a font for each run.",
+      "stage": "Shape"
+    },
+    {
+      "id": "fonts",
+      "title": "Fonts and emoji",
+      "summary": "Load faces, tune axes and choose fallbacks for missing glyphs.",
+      "stage": "Shape"
+    },
+    {
+      "id": "layout",
+      "title": "Layout and measurement",
+      "summary": "Fit text to a changing frame without guessing the size from character counts.",
+      "stage": "Arrange"
+    },
+    {
+      "id": "paint",
+      "title": "Paint and styling",
+      "summary": "Stack materials, decorations and fills on the same glyphs.",
+      "stage": "Style"
+    },
+    {
+      "id": "motion",
+      "title": "Animation and timing",
+      "summary": "Reveal dialogue, animate a word or drive a timeline from code.",
+      "stage": "Style"
+    },
+    {
+      "id": "extensibility",
+      "title": "Custom code and tags",
+      "summary": "Make a word behave differently without changing every label in the project.",
+      "stage": "Author"
+    },
+    {
+      "id": "actions",
+      "title": "Interaction and inline media",
+      "summary": "Connect text spans to actions, selection and UI objects.",
+      "stage": "Interact"
+    },
+    {
+      "id": "editing",
+      "title": "Editing and clipboard",
+      "summary": "Build a text editor, from a one-line field to formatted, undoable text.",
+      "stage": "Interact"
+    },
+    {
+      "id": "forms",
+      "title": "Forms and validation",
+      "summary": "Apply input policy separately from how an entry looks.",
+      "stage": "Interact"
+    },
+    {
+      "id": "science",
+      "title": "Mathematics and structured text",
+      "summary": "Use mathematical layout and annotations inside normal UI text.",
+      "stage": "Arrange"
+    },
+    {
+      "id": "documents",
+      "title": "Documents and accessibility",
+      "summary": "Work with longer content and adapt text to the reader.",
+      "stage": "Arrange"
+    },
+    {
+      "id": "geometry",
+      "title": "3D and surfaces",
+      "summary": "Choose real geometry or projected lettering for a world-space object.",
+      "stage": "Render"
+    },
+    {
+      "id": "runtime",
+      "title": "Build and runtime",
+      "summary": "Diagnose redraws, memory pressure and player-only issues.",
+      "stage": "Render"
+    }
+  ],
+  "features": [
+    {
+      "id": "canvas",
+      "group": "setup",
+      "name": "Canvas labels",
+      "description": "Create a HUD label inside a RectTransform. Test your longest translation before locking the panel width.",
+      "guide": "https://unity.lightside.media/unitext/solutions/textmeshpro-alternative",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniText",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#canvas-text-unitext",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/mixed"
+    },
+    {
+      "id": "world",
+      "group": "setup",
+      "name": "World-space labels",
+      "description": "Attach a nameplate to an object without a Canvas. Select a world material for the active render pipeline.",
+      "guide": "https://unity.lightside.media/unitext/solutions/world-space-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextWorld",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#world-space-text-unitextworld",
+      "method": "public static void World(UniTextWorld sign)\n{\n    sign.Text = \"Gate 14\";\n    sign.FontSize = 32;\n}"
+    },
+    {
+      "id": "migrate",
+      "group": "setup",
+      "name": "Automatic TMP migration",
+      "description": "Scan a copy of an existing project, run the supported conversions and review blocked items.",
+      "guide": "https://unity.lightside.media/unitext/solutions/migrate-from-textmeshpro",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniText",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#which-one-to-use"
+    },
+    {
+      "id": "localization",
+      "group": "setup",
+      "name": "Unity Localization",
+      "description": "Bind a string table to the label and change locales at runtime. Keep style tags in the translation.",
+      "guide": "https://unity.lightside.media/unitext/solutions/unity-localization",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniText",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#localization",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/mixed"
+    },
+    {
+      "id": "choose",
+      "group": "setup",
+      "name": "New project or existing UI",
+      "description": "Compare the work required for standard UI, advanced shaping and a mixed project with shared prefabs.",
+      "guide": "https://unity.lightside.media/unitext/solutions/choose-unity-text-engine",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextBase",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#which-one-to-use",
+      "method": "public static void Choose(UniText label)\n{\n    label.Text = \"Rina  •  مرحبا  •  12:45  •  👋🏽\";\n}"
+    },
+    {
+      "id": "arabic",
+      "group": "languages",
+      "name": "Arabic shaping",
+      "description": "Keep letters joined while preserving the direction of embedded numbers and names.",
+      "guide": "https://unity.lightside.media/unitext/solutions/arabic-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/DirectionModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#bidirectional-text",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/arabic"
+    },
+    {
+      "id": "hebrew",
+      "group": "languages",
+      "name": "Mixed Hebrew and English",
+      "description": "Keep a Latin SKU and its digits readable inside a right-to-left sentence.",
+      "guide": "https://unity.lightside.media/unitext/solutions/hebrew-rtl-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/DirectionModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#bidirectional-text",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/hebrew"
+    },
+    {
+      "id": "indic",
+      "group": "languages",
+      "name": "Indic conjuncts",
+      "description": "Shape Devanagari glyphs in context. Check the actual font for the conjuncts your translations use.",
+      "guide": "https://unity.lightside.media/unitext/solutions/hindi-indic-scripts-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/Shaper",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#language-and-internationalization",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/hindi"
+    },
+    {
+      "id": "thai",
+      "group": "languages",
+      "name": "Dictionary line breaking",
+      "description": "Register the matching dictionary and test wrapping in a narrow dialogue box.",
+      "guide": "https://unity.lightside.media/unitext/solutions/thai-line-breaking-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/LanguageModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#language-and-internationalization",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/thai"
+    },
+    {
+      "id": "cjk",
+      "group": "languages",
+      "name": "Chinese and Japanese fonts",
+      "description": "Choose a language-specific font and compare build size with the characters actually bundled.",
+      "guide": "https://unity.lightside.media/unitext/solutions/cjk-fonts-build-size-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextFontStack",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#picking-fonts-by-language",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/japanese"
+    },
+    {
+      "id": "rtl",
+      "group": "languages",
+      "name": "Right-to-left UI",
+      "description": "Plan how to handle direction, mixed-script editing and existing reversed strings during migration.",
+      "guide": "https://unity.lightside.media/unitext/solutions/rtltmpro-alternative",
+      "api": "https://unity.lightside.media/unitext/docs/api/DirectionModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#bidirectional-text",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/arabic"
+    },
+    {
+      "id": "system",
+      "group": "fonts",
+      "name": "System fonts",
+      "description": "Use installed device fonts for coverage. Font availability varies between platforms.",
+      "guide": "https://unity.lightside.media/unitext/solutions/system-fonts-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextSystemFont",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#system-fonts",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/mixed",
+      "method": "public static void System(UniText label)\n{\n    label.Font = null;\n    label.FontStack = null;\n    label.Text = \"Tokyo 東京   القاهرة   София\";\n}"
+    },
+    {
+      "id": "runtime",
+      "group": "fonts",
+      "name": "Runtime font loading",
+      "description": "Preview a local TTF or OTF file without baking an atlas. Keep the face alive for every label that uses it.",
+      "guide": "https://unity.lightside.media/unitext/solutions/runtime-font-loading-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextFont",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#fonts",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/mixed",
+      "method": "public static UniTextFont Runtime(UniText label, byte[] fontBytes)\n{\n    var face = UniTextFont.CreateFontAsset(fontBytes);\n    label.Font = face;\n    return face;\n}"
+    },
+    {
+      "id": "fallback",
+      "group": "fonts",
+      "name": "Missing characters",
+      "description": "Check fallback order before adding another large font to a build.",
+      "guide": "https://unity.lightside.media/unitext/solutions/missing-characters-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextFontStack",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#font-stacks-and-families",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/chinese"
+    },
+    {
+      "id": "emoji",
+      "group": "fonts",
+      "name": "Color emoji",
+      "description": "Render skin tones, flags and joined sequences. On the web the browser supplies the emoji repertoire.",
+      "guide": "https://unity.lightside.media/unitext/solutions/color-emoji-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/EmojiFont",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#emoji",
+      "demo": "https://unity.lightside.media/en/unitext/demo#languages/emoji"
+    },
+    {
+      "id": "variable",
+      "group": "fonts",
+      "name": "Variable font axes",
+      "description": "Interpolate width and weight from a variable font that defines the requested axes.",
+      "guide": "https://unity.lightside.media/unitext/solutions/variable-fonts-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/VariationModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#variable-fonts",
+      "demo": "https://unity.lightside.media/en/unitext/demo#typography/variable"
+    },
+    {
+      "id": "features",
+      "group": "fonts",
+      "name": "OpenType features",
+      "description": "Switch kerning, ligatures, tabular digits and stylistic sets for selected text ranges.",
+      "guide": "https://unity.lightside.media/unitext/solutions/opentype-features-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/FontFeatureModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#text-style",
+      "demo": "https://unity.lightside.media/en/unitext/demo#typography/features",
+      "method": "public static void Features(UniText label)\n{\n    label.Styles.Add(Style.Tag(new FontFeatureModifier(), \"feature\"));\n    label.Text = \"Score <feature=tnum>0188</feature>\";\n}"
+    },
+    {
+      "id": "pixel",
+      "group": "fonts",
+      "name": "Pixel typography",
+      "description": "Keep glyphs and effects aligned to the pixel grid, including during motion.",
+      "guide": "https://unity.lightside.media/unitext/solutions/pixel-fonts-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextFont",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#pixel-art-fonts",
+      "demo": "https://unity.lightside.media/en/unitext/demo#pixel/large"
+    },
+    {
+      "id": "measure",
+      "group": "layout",
+      "name": "Measure before rendering",
+      "description": "Measure the label with a width constraint before sizing a dialogue bubble.",
+      "guide": "https://unity.lightside.media/unitext/solutions/measure-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/TextMeasureOptions",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#measuring",
+      "demo": "https://unity.lightside.media/en/unitext/demo#layout/fit",
+      "method": "public static void Measure(UniText label, float panelWidth, float padding)\n{\n    float width = Mathf.Max(1f, panelWidth - 2f * padding);\n    var size = label.MeasureText(new TextMeasureOptions { maxWidth = width });\n    Debug.Log(size);\n}"
+    },
+    {
+      "id": "balance",
+      "group": "layout",
+      "name": "Balanced headings",
+      "description": "Redistribute words between lines to reduce a short final line in titles.",
+      "guide": "https://unity.lightside.media/unitext/solutions/balanced-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/BalanceModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#layout/balance",
+      "method": "public static void Balance(UniText title)\n{\n    title.WordWrap = true;\n    title.Styles.Add(Style.WholeText(new BalanceModifier()));\n    title.Text = \"A new expedition begins at sunrise\";\n}"
+    },
+    {
+      "id": "fit",
+      "group": "layout",
+      "name": "Auto size and fitting",
+      "description": "Decide whether a HUD label should shrink, change tracking or truncate when space runs out.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-overflow-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/TrackingFitStep",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#layout/fit",
+      "method": "public static void Fit(UniText path)\n{\n    path.WordWrap = false;\n    path.Styles.Add(Style.WholeText(new EllipsisModifier(), \"0.5\"));\n    path.Text = \"Campaign/Chapter-12/Saves/slot-03.json\";\n}"
+    },
+    {
+      "id": "ellipsis",
+      "group": "layout",
+      "name": "Ellipsis",
+      "description": "Show that a clipped text continues. Keep the full string available for selection or a detail view.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-overflow-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/EllipsisModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#layout/ellipsis"
+    },
+    {
+      "id": "curve",
+      "group": "layout",
+      "name": "Curved and arched text",
+      "description": "Place a title along an arc or a curve and test it with descenders and accents.",
+      "guide": "https://unity.lightside.media/unitext/solutions/curved-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/ArcModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#layout/curve",
+      "method": "public static void Curve(UniText badge)\n{\n    badge.Styles.Add(Style.WholeText(new ArcModifier()));\n    badge.Text = \"NORTH STAR\";\n}"
+    },
+    {
+      "id": "spacing",
+      "group": "layout",
+      "name": "Tracking and word spacing",
+      "description": "Control the space between letters and words while keeping paragraph rhythm separate.",
+      "guide": "https://unity.lightside.media/unitext/solutions/balanced-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/LetterSpacingModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#typography/spacing"
+    },
+    {
+      "id": "lists",
+      "group": "layout",
+      "name": "Numbered and nested lists",
+      "description": "Align a wrapped list item with its text while keeping the marker separate.",
+      "guide": "https://unity.lightside.media/unitext/solutions/markdown-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/ListModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#layout/lists"
+    },
+    {
+      "id": "paint",
+      "group": "paint",
+      "name": "Gradients and patterned fills",
+      "description": "Use a shared paint for several labels and inspect how projection changes the scale of the pattern.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-outline-shadow-gradient-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/FillModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#the-paint-system",
+      "demo": "https://unity.lightside.media/en/unitext/demo#style/gold"
+    },
+    {
+      "id": "shadow",
+      "group": "paint",
+      "name": "Shadows and inner shadows",
+      "description": "Separate the shadow offset from the outline so small glyphs keep their counters open.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-outline-shadow-gradient-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/ShadowModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#paint-layers",
+      "demo": "https://unity.lightside.media/en/unitext/demo#style/layers"
+    },
+    {
+      "id": "glow",
+      "group": "paint",
+      "name": "Glow and neon",
+      "description": "Keep the fill legible over a dark scene and let a second layer supply the glow.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-outline-shadow-gradient-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/GlowModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#paint-layers",
+      "demo": "https://unity.lightside.media/en/unitext/demo#style/neon"
+    },
+    {
+      "id": "sticker",
+      "group": "paint",
+      "name": "Sticker edges",
+      "description": "Build a sticker around a word and compare the joined shape with individual glyph edges.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-outline-shadow-gradient-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/StickerModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#paint-layers",
+      "demo": "https://unity.lightside.media/en/unitext/demo#style/sticker"
+    },
+    {
+      "id": "highlight",
+      "group": "paint",
+      "name": "Highlight ranges",
+      "description": "Draw a highlight behind a selected run and check the joins when it wraps to two lines.",
+      "guide": "https://unity.lightside.media/unitext/solutions/named-text-ranges-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/HighlightModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#range-decorations"
+    },
+    {
+      "id": "preset",
+      "group": "paint",
+      "name": "Shared style presets",
+      "description": "Give every dialogue label the same tag vocabulary without copying per-component setup.",
+      "guide": "https://unity.lightside.media/unitext/solutions/style-presets-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/StylePreset",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#style-presets",
+      "demo": "https://unity.lightside.media/en/unitext/demo#style/fire",
+      "method": "public static void Preset(UniText text)\n{\n    text.Styles.Add(Style.Tag(new BoldModifier(), \"b\"));\n    text.Styles.Add(Style.Tag(new ColorModifier(), \"warning\", \"#FF0000\"));\n    text.Text = \"<warning>Low fuel</warning> — return to base\";\n}"
+    },
+    {
+      "id": "wave",
+      "group": "motion",
+      "name": "Wave, shake and bounce",
+      "description": "Bind a continuous motion modifier to just one word while the rest stays fixed.",
+      "guide": "https://unity.lightside.media/unitext/solutions/typewriter-text-animation-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/WaveModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#phase-driven-modifiers",
+      "demo": "https://unity.lightside.media/en/unitext/demo#motion/wave"
+    },
+    {
+      "id": "reveal",
+      "group": "motion",
+      "name": "Typewriter reveal",
+      "description": "Animate a reveal front instead of cutting the source string on every frame.",
+      "guide": "https://unity.lightside.media/unitext/solutions/dialogue-typewriter-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/RevealModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#reveal",
+      "demo": "https://unity.lightside.media/en/unitext/demo#reveal/typewriter",
+      "method": "public static void Reveal(UniText label, float elapsed, float duration)\n{\n    var reveal = label.GetModifier<RevealModifier>();\n    reveal.Collapse = false;\n    float progress = duration <= 0 ? 1f : Mathf.Clamp01(elapsed / duration);\n    reveal.Front = UnitValue.Percent(100f * progress);\n}"
+    },
+    {
+      "id": "timeline",
+      "group": "motion",
+      "name": "Animator and timelines",
+      "description": "Drive several modifier parameters from a single playhead for a repeatable animation.",
+      "guide": "https://unity.lightside.media/unitext/solutions/animate-text-timeline-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextDriver",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#the-sequencer",
+      "demo": "https://unity.lightside.media/en/unitext/demo#motion/pulse",
+      "method": "public static void Timeline(UniText text)\n{\n    var phased = new List<IPhaseModifier>();\n    text.GetModifiers(phased);\n    foreach (var modifier in phased) modifier.Clock = PlaybackClock.Manual;\n}"
+    },
+    {
+      "id": "ticker",
+      "group": "motion",
+      "name": "Scrolling marquee",
+      "description": "Scroll a long title through a Canvas rectangle and leave short titles still.",
+      "guide": "https://unity.lightside.media/unitext/solutions/scrolling-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/MarqueeModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#marquee",
+      "demo": "https://unity.lightside.media/en/unitext/demo#motion/marquee",
+      "method": "public static void Ticker(UniText label)\n{\n    label.WordWrap = false;\n    var ticker = new MarqueeModifier { Mode = MarqueeMode.PingPong };\n    label.Styles.Add(Style.WholeText(ticker));\n}"
+    },
+    {
+      "id": "glitch",
+      "group": "motion",
+      "name": "Glitch and scramble",
+      "description": "Create an interrupted signal on one label and test readability when the effect stops.",
+      "guide": "https://unity.lightside.media/unitext/solutions/typewriter-text-animation-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/GlitchModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#phase-driven-modifiers",
+      "demo": "https://unity.lightside.media/en/unitext/demo#motion/glitch"
+    },
+    {
+      "id": "entrance",
+      "group": "motion",
+      "name": "Letter entrances",
+      "description": "Compare fade, flip, spiral and other ways for a line to appear.",
+      "guide": "https://unity.lightside.media/unitext/solutions/dialogue-typewriter-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/FadeRevealHandler",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#reveal",
+      "demo": "https://unity.lightside.media/en/unitext/demo#reveal/spiral"
+    },
+    {
+      "id": "custom",
+      "group": "extensibility",
+      "name": "Custom C# effects",
+      "description": "Define a tag and move selected glyphs with a modifier that uses cluster indices.",
+      "guide": "https://unity.lightside.media/unitext/solutions/custom-text-effects-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/BaseModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#writing-your-own",
+      "demo": "https://unity.lightside.media/en/unitext/demo#motion/bounce"
+    },
+    {
+      "id": "parameters",
+      "group": "extensibility",
+      "name": "Named ranges",
+      "description": "Identify several pieces of a label by name and drive their color at runtime.",
+      "guide": "https://unity.lightside.media/unitext/solutions/named-text-ranges-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/ColorModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#ranges-and-parameter-ownership",
+      "method": "public static System.IDisposable Parameters(UniText text)\n{\n    text.Styles.Add(Style.Tag(new ColorModifier(), \"color\"));\n    text.Text = \"Stock <color #alert>low</color>, restock <color #alert>today</color>\";\n\n    var color = text.GetModifier<ColorModifier>();\n    var alert = color.Ranges().WhereLabel(\"alert\").Own(ColorModifier.Param.Color);\n    alert.Value = new Color32(255, 64, 64, 255);\n    return alert;\n}"
+    },
+    {
+      "id": "parser",
+      "group": "extensibility",
+      "name": "Custom parsing rules",
+      "description": "Choose which markup is active and keep literal brackets visible where users enter text.",
+      "guide": "https://unity.lightside.media/unitext/solutions/style-presets-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/TagRule",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#parse-rule-types"
+    },
+    {
+      "id": "states",
+      "group": "extensibility",
+      "name": "Range state transitions",
+      "description": "Change existing parameters when a range is hovered, pressed or otherwise selected.",
+      "guide": "https://unity.lightside.media/unitext/solutions/clickable-links-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/RangeStateRule",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#range-state-rules",
+      "demo": "https://unity.lightside.media/en/unitext/demo#chat/mention"
+    },
+    {
+      "id": "shaders",
+      "group": "extensibility",
+      "name": "Custom materials",
+      "description": "Use a compatible material for a special rendering pass. Verify clipping and stencil handling.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-outline-shadow-gradient-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/MaterialModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#custom-materials-and-shaders"
+    },
+    {
+      "id": "links",
+      "group": "actions",
+      "name": "Links, mentions and tooltips",
+      "description": "Make a name interactive without splitting the sentence into separate labels.",
+      "guide": "https://unity.lightside.media/unitext/solutions/clickable-links-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/LinkModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#links",
+      "demo": "https://unity.lightside.media/en/unitext/demo#chat/mention"
+    },
+    {
+      "id": "spoiler",
+      "group": "actions",
+      "name": "Spoilers and hidden text",
+      "description": "Let a player reveal a clue on demand while keeping surrounding text in the same layout.",
+      "guide": "https://unity.lightside.media/unitext/solutions/spoiler-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/SpoilerModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#spoilers",
+      "method": "public static void Spoiler(UniText label)\n{\n    label.Text = \"The key is <spoiler>under the clock</spoiler>.\";\n}"
+    },
+    {
+      "id": "sprites",
+      "group": "actions",
+      "name": "Inline icons",
+      "description": "Keep an inventory icon aligned with a line of localized text and its baseline.",
+      "guide": "https://unity.lightside.media/unitext/solutions/inline-images-icons-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/SpriteModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#inline-media",
+      "demo": "https://unity.lightside.media/en/unitext/demo#media/order"
+    },
+    {
+      "id": "objects",
+      "group": "actions",
+      "name": "Embedded UI objects",
+      "description": "Reserve space for a button prompt that changes with the active input device.",
+      "guide": "https://unity.lightside.media/unitext/solutions/inline-images-icons-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/ObjModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#inline-media",
+      "demo": "https://unity.lightside.media/en/unitext/demo#media/prompts"
+    },
+    {
+      "id": "selection",
+      "group": "actions",
+      "name": "Selectable text",
+      "description": "Allow copying a line of text while keeping it read-only.",
+      "guide": "https://unity.lightside.media/unitext/solutions/selectable-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextSelectable",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#selection",
+      "demo": "https://unity.lightside.media/en/unitext/demo#chat/question",
+      "method": "public static string Selection(UniTextSelectable selectable)\n{\n    selectable.SelectAll();\n    return selectable.GetSelectedText();\n}"
+    },
+    {
+      "id": "world-pointer",
+      "group": "actions",
+      "name": "World-space interaction",
+      "description": "Route pointer hits to text in the scene through the camera handling that view.",
+      "guide": "https://unity.lightside.media/unitext/solutions/world-space-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextWorld",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#viewports-and-world-text"
+    },
+    {
+      "id": "editor",
+      "group": "editing",
+      "name": "Rich text editor",
+      "description": "Keep the document editable while applying formatting to a selection.",
+      "guide": "https://unity.lightside.media/unitext/solutions/rich-text-editor-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextEditable",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#editing",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/profile",
+      "method": "public static void Editor(UniTextEditable field, bool redo)\n{\n    if (redo) field.Redo();\n    else field.Undo();\n}"
+    },
+    {
+      "id": "undo",
+      "group": "editing",
+      "name": "Undo and redo",
+      "description": "Restore content and selection through the field’s editing history.",
+      "guide": "https://unity.lightside.media/unitext/solutions/rich-text-editor-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextEditable",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#editing",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/profile"
+    },
+    {
+      "id": "clipboard",
+      "group": "editing",
+      "name": "Plain and formatted paste",
+      "description": "Offer paste without formatting as an explicit action alongside normal paste.",
+      "guide": "https://unity.lightside.media/unitext/solutions/paste-plain-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextClipboard",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#clipboard",
+      "method": "public static void Clipboard(UniTextEditable field, bool plain)\n{\n    if (plain) field.PastePlain();\n    else field.Paste();\n}"
+    },
+    {
+      "id": "composer",
+      "group": "editing",
+      "name": "Chat composer",
+      "description": "Submit a message with a key binding without losing a deliberate line break.",
+      "guide": "https://unity.lightside.media/unitext/solutions/chat-input-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/SubmitKeyBehavior",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#a-chat-composer",
+      "demo": "https://unity.lightside.media/en/unitext/demo#chat/question",
+      "method": "public static void Composer(UniTextEditable field)\n{\n    field.Behaviors.Add(new SubmitKeyBehavior());\n    field.Submitted += message =>\n    {\n        if (string.IsNullOrWhiteSpace(message)) return;\n        // Queue one message here. Clear after delivery succeeds.\n    };\n}"
+    },
+    {
+      "id": "input",
+      "group": "editing",
+      "name": "Editable fields",
+      "description": "Choose the editing behavior for a profile, a checkout form or a chat field. Test keyboard focus on the target device.",
+      "guide": "https://unity.lightside.media/unitext/solutions/input-field-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextEditable",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#editing",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/profile"
+    },
+    {
+      "id": "ime",
+      "group": "editing",
+      "name": "Japanese and Chinese IME",
+      "description": "Separate underlined composition, committed text and submission in a name field.",
+      "guide": "https://unity.lightside.media/unitext/solutions/japanese-chinese-ime-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextEditable",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#ime",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/signup"
+    },
+    {
+      "id": "keyboard",
+      "group": "editing",
+      "name": "Mobile keyboard",
+      "description": "Keep the caret visible when the native keyboard overlaps the bottom of the screen.",
+      "guide": "https://unity.lightside.media/unitext/solutions/mobile-keyboard-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/KeyboardAvoidanceBehavior",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#soft-keyboard",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/signup",
+      "method": "public static void Keyboard(UniTextEditable field)\n{\n    field.Behaviors.Add(new KeyboardAvoidanceBehavior());\n}"
+    },
+    {
+      "id": "password",
+      "group": "forms",
+      "name": "Password fields",
+      "description": "Mask display text while keeping a separate reveal control and appropriate keyboard behavior.",
+      "guide": "https://unity.lightside.media/unitext/solutions/password-field-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/PasswordBehavior",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#a-password-field",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/signup",
+      "method": "public static void Password(UniTextEditable field)\n{\n    field.Behaviors.Add(new PasswordBehavior());\n    field.Behaviors.Add(new SelectAllOnFocusBehavior());\n}"
+    },
+    {
+      "id": "validate",
+      "group": "forms",
+      "name": "Email validation",
+      "description": "Tell an incomplete address apart from a prohibited input character.",
+      "guide": "https://unity.lightside.media/unitext/solutions/validate-input-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/AutoValidateBehavior",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#a-validated-email-field",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/signup",
+      "method": "public static void Validate(UniTextEditable field, InputValidatorBase validator)\n{\n    field.Behaviors.Add(new EmailFilter());\n    field.Behaviors.Add(validator);\n    field.Behaviors.Add(new AutoValidateBehavior());\n    field.Behaviors.Add(new SupportingTextDecorator());\n}"
+    },
+    {
+      "id": "counter",
+      "group": "forms",
+      "name": "Grapheme limits",
+      "description": "Limit a display name by user-perceived characters and show the remaining allowance.",
+      "guide": "https://unity.lightside.media/unitext/solutions/character-limit-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/LengthLimitBehavior",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#behaviors",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/profile",
+      "method": "public static void Counter(UniTextEditable field)\n{\n    field.Behaviors.Add(new LengthLimitBehavior { Limit = 10 });\n    field.Behaviors.Add(new CharacterCounterDecorator());\n}"
+    },
+    {
+      "id": "mask",
+      "group": "forms",
+      "name": "Input masks",
+      "description": "Guide structured input with a mask and test editing in the middle of a value.",
+      "guide": "https://unity.lightside.media/unitext/solutions/validate-input-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/InputMaskBehavior",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#behaviors",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/checkout"
+    },
+    {
+      "id": "numbers",
+      "group": "forms",
+      "name": "Integer and decimal fields",
+      "description": "Restrict typed characters before validating the complete value against your game rules.",
+      "guide": "https://unity.lightside.media/unitext/solutions/validate-input-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/IntegerFilter",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#behaviors",
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/checkout"
+    },
+    {
+      "id": "math",
+      "group": "science",
+      "name": "LaTeX formulas",
+      "description": "Set inline and display math with a dedicated OpenType MATH font.",
+      "guide": "https://unity.lightside.media/unitext/solutions/latex-math-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/MathModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#math",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/formulas"
+    },
+    {
+      "id": "matrix",
+      "group": "science",
+      "name": "Matrices and equations",
+      "description": "Stack expressions in rows and columns using the supported math syntax.",
+      "guide": "https://unity.lightside.media/unitext/solutions/latex-math-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/MathParseRule",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#math",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/formulas"
+    },
+    {
+      "id": "chemistry",
+      "group": "science",
+      "name": "Chemical equations",
+      "description": "Use chemical notation for molecular formulas and reactions inside a lesson.",
+      "guide": "https://unity.lightside.media/unitext/solutions/chemical-formulas-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/MathModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#math",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/formulas",
+      "method": "public static void Chemistry(UniText label)\n{\n    label.Text = @\"Water forms by $\\ce{2H2 + O2 -> 2H2O}$.\";\n}"
+    },
+    {
+      "id": "ruby",
+      "group": "science",
+      "name": "Ruby and furigana",
+      "description": "Attach small pronunciation guides to a run of base text.",
+      "guide": "https://unity.lightside.media/unitext/solutions/furigana-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/RubyModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#text-style",
+      "method": "public static void Ruby(UniText label)\n{\n    label.Styles.Add(Style.FromSource(new RubyParseRule(), new RubyModifier()));\n    label.Text = \"<ruby=かんじ>漢字</ruby>を読む\";\n}"
+    },
+    {
+      "id": "tables",
+      "group": "science",
+      "name": "Tables",
+      "description": "Align columns of numbers and text inside a document with table markup.",
+      "guide": "https://unity.lightside.media/unitext/solutions/markdown-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/TableModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#layout",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/tables"
+    },
+    {
+      "id": "markdown",
+      "group": "documents",
+      "name": "Markdown",
+      "description": "Display a formatted article with headings, links, emphasis and lists.",
+      "guide": "https://unity.lightside.media/unitext/solutions/markdown-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/MarkdownWrapRule",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#parse-rule-types",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/article"
+    },
+    {
+      "id": "large",
+      "group": "documents",
+      "name": "Virtualized documents",
+      "description": "Keep a window of paragraphs laid out while scrolling through a much longer source.",
+      "guide": "https://unity.lightside.media/unitext/solutions/large-text-documents-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextDocumentView",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#large-documents",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/huge",
+      "method": "public static void Large(UniText text, string path)\n{\n    var document = FileTextSource.Load(path, text.ScanProfile);\n    text.SetDocument(document, takeOwnership: true);\n}"
+    },
+    {
+      "id": "files",
+      "group": "documents",
+      "name": "File-backed sources",
+      "description": "Open UTF-8 text from a file and make one owner responsible for its lifetime.",
+      "guide": "https://unity.lightside.media/unitext/solutions/large-text-documents-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/FileTextSource",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#opening-a-document",
+      "demo": "https://unity.lightside.media/en/unitext/demo#document/huge"
+    },
+    {
+      "id": "semantics",
+      "group": "documents",
+      "name": "Screen readers",
+      "description": "Inspect semantic nodes and declared actions in logical reading order.",
+      "guide": "https://unity.lightside.media/unitext/solutions/accessible-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextSemantics",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#accessibility",
+      "method": "public static void Semantics(UniText text)\n{\n    text.FollowTextScale = true;\n    var tree = UniTextSemantics.For(text);\n    foreach (var node in tree.Nodes) Debug.Log(node);\n}"
+    },
+    {
+      "id": "scale",
+      "group": "documents",
+      "name": "Text scaling",
+      "description": "Follow the system text scale and allow controls to grow when a reader increases the size.",
+      "guide": "https://unity.lightside.media/unitext/solutions/accessible-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextBase",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#accessibility"
+    },
+    {
+      "id": "solid",
+      "group": "geometry",
+      "name": "Solid 3D lettering",
+      "description": "Extrude live glyph outlines and change the string at runtime.",
+      "guide": "https://unity.lightside.media/unitext/solutions/3d-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniText3D",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#enabling-the-module",
+      "demo": "https://unity.lightside.media/en/unitext/demo#solid/candy"
+    },
+    {
+      "id": "bevel",
+      "group": "geometry",
+      "name": "Bevels and edges",
+      "description": "Shape a front bevel while controlling the depth of the extrusion separately.",
+      "guide": "https://unity.lightside.media/unitext/solutions/bevelled-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/Text3DBevel",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#extrusion-and-edges",
+      "demo": "https://unity.lightside.media/en/unitext/demo#solid/gold",
+      "method": "public static void Bevel(UniText3D text)\n{\n    var bevel = Text3DBevel.Default;\n    bevel.shape = Text3DBevelShape.Chamfer;\n    bevel.width = bevel.height = 0.03f;\n    text.FrontBevel = bevel;\n    text.Depth = 0.3f;\n}"
+    },
+    {
+      "id": "materials",
+      "group": "geometry",
+      "name": "Per-surface materials",
+      "description": "Assign distinct appearances to a face, bevel and side wall.",
+      "guide": "https://unity.lightside.media/unitext/solutions/bevelled-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/Surface3DModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#materials-and-looks",
+      "demo": "https://unity.lightside.media/en/unitext/demo#solid/chrome"
+    },
+    {
+      "id": "bend",
+      "group": "geometry",
+      "name": "Bent and deformed 3D type",
+      "description": "Bend a solid sign while preserving its depth.",
+      "guide": "https://unity.lightside.media/unitext/solutions/curved-3d-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/Deform3DModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#deformation",
+      "demo": "https://unity.lightside.media/en/unitext/demo#solid/comic",
+      "method": "public static void Bend(UniText3D text)\n{\n    var bend = Text3DDeformer.Default;\n    bend.kind = Text3DDeformerKind.Bend;\n    bend.angle = 120f;\n    text.Styles.Add(Style.WholeText(new Deform3DModifier { Deformer = bend }));\n}"
+    },
+    {
+      "id": "attach",
+      "group": "geometry",
+      "name": "Per-letter objects",
+      "description": "Anchor prefabs to letters, or keep an attachment on a surface while the word changes.",
+      "guide": "https://unity.lightside.media/unitext/solutions/attach-objects-to-letters-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/Attach3DModifier",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#objects-fields-and-physics",
+      "method": "public static void Attach(UniText3D text, GameObject[] candlePrefabs)\n{\n    var candles = new Attach3DModifier { Placement = Text3DAttachPlacement.Top };\n    candles.Prefabs.ReplaceAll(candlePrefabs);\n    text.Styles.Add(Style.Tag(candles, \"candles\"));\n    text.Text = \"<candles>WISH</candles>\";\n}"
+    },
+    {
+      "id": "bake",
+      "group": "geometry",
+      "name": "Bake and export",
+      "description": "Choose between editable runtime geometry and a fixed mesh for an unchanging prop.",
+      "guide": "https://unity.lightside.media/unitext/solutions/export-3d-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniText3D",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#baking-and-export",
+      "method": "public static void Bake(UniText3D sign)\n{\n    sign.Text = \"Harbor\";\n    sign.Depth = 0.15f;\n    // Bake the finished sign from the component context menu.\n}"
+    },
+    {
+      "id": "decal",
+      "group": "geometry",
+      "name": "Text decals",
+      "description": "Project a label onto a surface and shade embossed or engraved details on supported pipelines.",
+      "guide": "https://unity.lightside.media/unitext/solutions/text-decals-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextDecal"
+    },
+    {
+      "id": "updates",
+      "group": "runtime",
+      "name": "Runtime text updates",
+      "description": "Use a builder or span for changing values and separate string construction from layout work.",
+      "guide": "https://unity.lightside.media/unitext/solutions/update-text-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextBase",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#assigning-text",
+      "method": "public static void Updates(UniText label, StringBuilder buffer, int score)\n{\n    buffer.Clear();\n    buffer.Append(\"Score  \").Append(score);\n    label.SetText(buffer);\n}"
+    },
+    {
+      "id": "cpu",
+      "group": "runtime",
+      "name": "Invalidation and CPU spikes",
+      "description": "Inspect what triggered a layout or mesh change before optimizing a busy screen.",
+      "guide": "https://unity.lightside.media/unitext/solutions/textmeshpro-performance",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextBase",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#invalidation"
+    },
+    {
+      "id": "size",
+      "group": "runtime",
+      "name": "Player build size",
+      "description": "Compare stripping settings and optional modules on an actual target build.",
+      "guide": "https://unity.lightside.media/unitext/solutions/cjk-fonts-build-size-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextFont",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#build-size"
+    },
+    {
+      "id": "mobile",
+      "group": "runtime",
+      "name": "Font memory",
+      "description": "Separate mapped font files, glyph atlas memory and managed allocations.",
+      "guide": "https://unity.lightside.media/unitext/solutions/cjk-fonts-build-size-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/UniTextFont",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#font-stacks-and-families"
+    },
+    {
+      "id": "inspect",
+      "group": "runtime",
+      "name": "Inspect a text run",
+      "description": "Check the active modifiers and ranges before changing the source text.",
+      "guide": "https://unity.lightside.media/unitext/solutions/named-text-ranges-unity",
+      "api": "https://unity.lightside.media/unitext/docs/api/ModifierRange",
+      "docs": "https://unity.lightside.media/unitext/docs/getting-started#inspecting"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "languages",
+      "title": "Mix scripts",
+      "tip": "Replace a word with your own name. Look at the baseline and the direction of numbers inside the line.",
+      "variants": [
+        {
+          "variant": "mixed",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/mixed",
+          "topic": "system"
+        },
+        {
+          "variant": "arabic",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/arabic",
+          "topic": "arabic"
+        },
+        {
+          "variant": "hebrew",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/hebrew",
+          "topic": "hebrew"
+        },
+        {
+          "variant": "hindi",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/hindi",
+          "topic": "indic"
+        },
+        {
+          "variant": "thai",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/thai",
+          "topic": "thai"
+        },
+        {
+          "variant": "chinese",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/chinese",
+          "topic": "cjk"
+        },
+        {
+          "variant": "japanese",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/japanese",
+          "topic": "cjk"
+        },
+        {
+          "variant": "georgian",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/georgian",
+          "topic": "fallback"
+        },
+        {
+          "variant": "emoji",
+          "demo": "https://unity.lightside.media/en/unitext/demo#languages/emoji",
+          "topic": "emoji"
+        }
+      ]
+    },
+    {
+      "scene": "style",
+      "title": "Style one label",
+      "tip": "Switch between gold and neon. The scene supplies the tag definitions through its preset. A bare tag alone will not reproduce the material.",
+      "variants": [
+        {
+          "variant": "gold",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/gold",
+          "topic": "paint"
+        },
+        {
+          "variant": "fire",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/fire",
+          "topic": "preset"
+        },
+        {
+          "variant": "neon",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/neon",
+          "topic": "glow"
+        },
+        {
+          "variant": "candy",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/candy",
+          "topic": "preset"
+        },
+        {
+          "variant": "ice",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/ice",
+          "topic": "preset"
+        },
+        {
+          "variant": "rainbow",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/rainbow",
+          "topic": "preset"
+        },
+        {
+          "variant": "sticker",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/sticker",
+          "topic": "sticker"
+        },
+        {
+          "variant": "layers",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/layers",
+          "topic": "shadow"
+        },
+        {
+          "variant": "toxic",
+          "demo": "https://unity.lightside.media/en/unitext/demo#style/toxic",
+          "topic": "preset"
+        }
+      ]
+    },
+    {
+      "scene": "motion",
+      "title": "Animate a range",
+      "tip": "Change the motion, then type a short word. Inspect the markup and compare it with the C# example.",
+      "variants": [
+        {
+          "variant": "wave",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/wave",
+          "topic": "wave"
+        },
+        {
+          "variant": "bounce",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/bounce",
+          "topic": "custom"
+        },
+        {
+          "variant": "wobble",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/wobble",
+          "topic": "custom"
+        },
+        {
+          "variant": "shake",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/shake",
+          "topic": "custom"
+        },
+        {
+          "variant": "glitch",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/glitch",
+          "topic": "glitch"
+        },
+        {
+          "variant": "pulse",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/pulse",
+          "topic": "custom"
+        },
+        {
+          "variant": "float",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/float",
+          "topic": "custom"
+        },
+        {
+          "variant": "pendulum",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/pendulum",
+          "topic": "custom"
+        },
+        {
+          "variant": "spin",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/spin",
+          "topic": "custom"
+        },
+        {
+          "variant": "marquee",
+          "demo": "https://unity.lightside.media/en/unitext/demo#motion/marquee",
+          "topic": "ticker"
+        }
+      ]
+    },
+    {
+      "scene": "reveal",
+      "title": "Control dialogue timing",
+      "tip": "Compare a typewriter reveal with a spiral entrance. The source string can stay intact while the front advances.",
+      "variants": [
+        {
+          "variant": "typewriter",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/typewriter",
+          "topic": "reveal"
+        },
+        {
+          "variant": "fade",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/fade",
+          "topic": "entrance"
+        },
+        {
+          "variant": "pop",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/pop",
+          "topic": "reveal"
+        },
+        {
+          "variant": "drop",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/drop",
+          "topic": "reveal"
+        },
+        {
+          "variant": "spin",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/spin",
+          "topic": "reveal"
+        },
+        {
+          "variant": "spiral",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/spiral",
+          "topic": "entrance"
+        },
+        {
+          "variant": "rain",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/rain",
+          "topic": "reveal"
+        },
+        {
+          "variant": "domino",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/domino",
+          "topic": "reveal"
+        },
+        {
+          "variant": "swing",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/swing",
+          "topic": "reveal"
+        },
+        {
+          "variant": "flip",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/flip",
+          "topic": "reveal"
+        },
+        {
+          "variant": "burst",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/burst",
+          "topic": "reveal"
+        },
+        {
+          "variant": "glitch",
+          "demo": "https://unity.lightside.media/en/unitext/demo#reveal/glitch",
+          "topic": "reveal"
+        }
+      ]
+    },
+    {
+      "scene": "typography",
+      "title": "Inspect a typeface",
+      "tip": "Compare a variable axis with a feature switch. Each example needs a font that implements that particular capability.",
+      "variants": [
+        {
+          "variant": "variable",
+          "demo": "https://unity.lightside.media/en/unitext/demo#typography/variable",
+          "topic": "variable"
+        },
+        {
+          "variant": "features",
+          "demo": "https://unity.lightside.media/en/unitext/demo#typography/features",
+          "topic": "features"
+        },
+        {
+          "variant": "case",
+          "demo": "https://unity.lightside.media/en/unitext/demo#typography/case",
+          "topic": "features"
+        },
+        {
+          "variant": "spacing",
+          "demo": "https://unity.lightside.media/en/unitext/demo#typography/spacing",
+          "topic": "spacing"
+        }
+      ]
+    },
+    {
+      "scene": "layout",
+      "title": "Adjust line breaks",
+      "tip": "Compare a fitted label with a balanced heading. The first changes the fit, the second redistributes the line breaks.",
+      "variants": [
+        {
+          "variant": "balance",
+          "demo": "https://unity.lightside.media/en/unitext/demo#layout/balance",
+          "topic": "balance"
+        },
+        {
+          "variant": "fit",
+          "demo": "https://unity.lightside.media/en/unitext/demo#layout/fit",
+          "topic": "fit"
+        },
+        {
+          "variant": "ellipsis",
+          "demo": "https://unity.lightside.media/en/unitext/demo#layout/ellipsis",
+          "topic": "ellipsis"
+        },
+        {
+          "variant": "curve",
+          "demo": "https://unity.lightside.media/en/unitext/demo#layout/curve",
+          "topic": "curve"
+        },
+        {
+          "variant": "lists",
+          "demo": "https://unity.lightside.media/en/unitext/demo#layout/lists",
+          "topic": "lists"
+        }
+      ]
+    },
+    {
+      "scene": "chat",
+      "title": "Inspect a message",
+      "tip": "Choose an Arabic message, a mention or an emoji. Inspect its display before wiring your own submission handler.",
+      "variants": [
+        {
+          "variant": "question",
+          "demo": "https://unity.lightside.media/en/unitext/demo#chat/question",
+          "topic": "composer"
+        },
+        {
+          "variant": "arabic",
+          "demo": "https://unity.lightside.media/en/unitext/demo#chat/arabic",
+          "topic": "arabic"
+        },
+        {
+          "variant": "mention",
+          "demo": "https://unity.lightside.media/en/unitext/demo#chat/mention",
+          "topic": "links"
+        },
+        {
+          "variant": "emoji",
+          "demo": "https://unity.lightside.media/en/unitext/demo#chat/emoji",
+          "topic": "emoji"
+        }
+      ]
+    },
+    {
+      "scene": "forms",
+      "title": "Edit a field",
+      "tip": "Focus an input, change its text and move to another field. Compare the edit with what happens on submission.",
+      "variants": [
+        {
+          "variant": "signup",
+          "demo": "https://unity.lightside.media/en/unitext/demo#forms/signup",
+          "topic": "validate"
+        },
+        {
+          "variant": "checkout",
+          "demo": "https://unity.lightside.media/en/unitext/demo#forms/checkout",
+          "topic": "mask"
+        },
+        {
+          "variant": "profile",
+          "demo": "https://unity.lightside.media/en/unitext/demo#forms/profile",
+          "topic": "counter"
+        }
+      ]
+    },
+    {
+      "scene": "media",
+      "title": "Embed inline media",
+      "tip": "Compare the order example with input prompts. Inspect how each object reserves space on the line.",
+      "variants": [
+        {
+          "variant": "order",
+          "demo": "https://unity.lightside.media/en/unitext/demo#media/order",
+          "topic": "sprites"
+        },
+        {
+          "variant": "prompts",
+          "demo": "https://unity.lightside.media/en/unitext/demo#media/prompts",
+          "topic": "objects"
+        }
+      ]
+    },
+    {
+      "scene": "document",
+      "title": "Explore document structure",
+      "tip": "Switch between an article, formulas and tables. Scroll the large document to inspect its windowed view.",
+      "variants": [
+        {
+          "variant": "article",
+          "demo": "https://unity.lightside.media/en/unitext/demo#document/article",
+          "topic": "markdown"
+        },
+        {
+          "variant": "formulas",
+          "demo": "https://unity.lightside.media/en/unitext/demo#document/formulas",
+          "topic": "math"
+        },
+        {
+          "variant": "tables",
+          "demo": "https://unity.lightside.media/en/unitext/demo#document/tables",
+          "topic": "tables"
+        },
+        {
+          "variant": "huge",
+          "demo": "https://unity.lightside.media/en/unitext/demo#document/huge",
+          "topic": "large"
+        }
+      ]
+    },
+    {
+      "scene": "solid",
+      "title": "Inspect real depth",
+      "tip": "Change the word and the material. Look at where each front face meets a side wall. The 3D module is required in your project.",
+      "variants": [
+        {
+          "variant": "candy",
+          "demo": "https://unity.lightside.media/en/unitext/demo#solid/candy",
+          "topic": "bevel"
+        },
+        {
+          "variant": "gold",
+          "demo": "https://unity.lightside.media/en/unitext/demo#solid/gold",
+          "topic": "bevel"
+        },
+        {
+          "variant": "chrome",
+          "demo": "https://unity.lightside.media/en/unitext/demo#solid/chrome",
+          "topic": "materials"
+        },
+        {
+          "variant": "neon",
+          "demo": "https://unity.lightside.media/en/unitext/demo#solid/neon",
+          "topic": "bevel"
+        },
+        {
+          "variant": "comic",
+          "demo": "https://unity.lightside.media/en/unitext/demo#solid/comic",
+          "topic": "bevel"
+        }
+      ]
+    },
+    {
+      "scene": "pixel",
+      "title": "Check pixel alignment",
+      "tip": "Compare the same letters at three sizes. Then switch on motion and look at the edges as each glyph moves.",
+      "variants": [
+        {
+          "variant": "large",
+          "demo": "https://unity.lightside.media/en/unitext/demo#pixel/large",
+          "topic": "pixel"
+        },
+        {
+          "variant": "medium",
+          "demo": "https://unity.lightside.media/en/unitext/demo#pixel/medium",
+          "topic": "pixel"
+        },
+        {
+          "variant": "small",
+          "demo": "https://unity.lightside.media/en/unitext/demo#pixel/small",
+          "topic": "pixel"
+        },
+        {
+          "variant": "wave",
+          "demo": "https://unity.lightside.media/en/unitext/demo#pixel/wave",
+          "topic": "wave"
+        },
+        {
+          "variant": "bounce",
+          "demo": "https://unity.lightside.media/en/unitext/demo#pixel/bounce",
+          "topic": "wave"
+        }
+      ]
+    }
+  ]
+}
