@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36d88d442376eb6f2701bc8d5539f7d8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  artwork: {fileID: 2800000, guid: dfcaf41507e77da15021a09144c6eba8, type: 3}
+  wordmark: {fileID: 2800000, guid: 72d34328764d5b378f01afd01f15b8da, type: 3}
   regular: {fileID: 4900000, guid: 21edaaa7507318e1e7db9c35c0c07b4b, type: 3}
   bold: {fileID: 4900000, guid: 11b24e203e2f7bb8bf8db86a7bfb0f4e, type: 3}
 --- !u!224 &1576869665

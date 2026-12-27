@@ -9,13 +9,26 @@ for meta in assets.rglob('*.meta'):
     assert guid not in ids and meta.with_suffix('').exists(), meta
     ids[guid] = meta.with_suffix('')
 
-for name in ['TextAnimation', 'Composition', 'CustomTags']:
-    scene = (assets / (name + '.unity')).read_text()
-    for key, expected in [('artwork', name+'.png'), ('regular', 'Regular.bytes'),
-                          ('bold', 'Bold.bytes'), ('m_Script', name+'.cs')]:
+for asset in assets.rglob('*'):
+    if asset.suffix != '.meta':
+        assert asset in ids.values(), asset
+
+menu = (assets / 'Editor/ExamplesMenu.cs').read_text()
+scenes = sorted(assets.glob('*.unity'))
+assert len(scenes) == 13
+extras = {
+    'Formulas': {'mathFont': 'Math.bytes'},
+    'VariableFont': {'variable': 'Outfit.bytes'},
+    'MediaPaste': {'imageBytes': 'Still.bytes', 'videoBytes': 'Wave.bytes'},
+}
+for path in scenes:
+    name = path.stem
+    scene = path.read_text(encoding='utf-8')
+    assert next(g for g, file in ids.items() if file == path) in menu, name
+    fields = dict(wordmark='Brand.png', regular='Regular.bytes', bold='Bold.bytes', m_Script=name+'.cs')
+    for key, expected in {**fields, **extras.get(name, {})}.items():
         guid = re.search(key + r': .*?guid: ([a-f0-9]{32})', scene)[1]
         assert ids[guid].name == expected, (name, key)
-    assert (root / 'Previews' / (name+'.webp')).is_file()
     print(name, 'OK')
 
 # A single attractive frame cannot demonstrate timing or state changes.
@@ -33,7 +46,7 @@ def frame_count(path):
     return count
 
 readme = (root / 'README.md').read_text(encoding='utf-8')
-for scene in ('TextAnimation', 'CustomTags', 'Composition'):
+for scene in (path.stem for path in scenes):
     clip = 'Previews/' + scene + '.webp'
     assert clip in readme and frame_count(root / clip) > 2, scene
     assert (root / 'Previews' / (scene+'-scene.webp')).is_file()

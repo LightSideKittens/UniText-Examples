@@ -5,46 +5,47 @@ namespace UniTextExamples
 {
     public sealed class Composition : Panel
     {
-        protected override void Start()
+        void Start()
         {
-            base.Start();
-            EnsureInput();
-            Line("S P I R I T     P A C T", -406, 170, 15, 405, Gold, true);
-            Line("Name your fox", -409, 106, 54, 440, Paper, true);
-            Line("Choose the name your companion will answer to.", -405, 52, 18, 465, Secondary);
-            Box("Ink", -219, -25, 372, 70, new Color(0.035f, 0.05f, 0.16f, 0.85f));
-            Rule(-405, -60, 372);
-            var hint = Line("Enter a name", -385, -25, 24, 334, Secondary);
-            var field = Line("", -385, -25, 29, 334, Paper);
-            var state = Line("Press Enter to confirm", -405, -103, 18, 450, Gold);
-            var result = Line("", -405, -169, 26, 448, Paper, true);
-            field.raycastTarget = true;
-            field.gameObject.AddComponent<UniTextSelectable>();
-            var edit = field.gameObject.AddComponent<UniTextEditable>();
-            edit.Behaviors.Add(new SingleLineBehavior());
-            edit.Behaviors.Add(new LengthLimitBehavior { Limit = 10 });
-            edit.CompositionStateChanged += active =>
+            Begin("Japanese / Chinese IME", "EDIT", Mint);
+            var prompt = Label("Type a name with your IME", 39, 0, 177, 1100, Paper, true);
+            Surface("Field", 0, 38, 940, 147, Slate);
+            var text = Label("", 75, 0, 38, 895, Paper, system: true);
+            text.raycastTarget = true;
+            var hint = Label("Click to type", 36, 0, 38, 880, Muted);
+            text.gameObject.AddComponent<UniTextSelectable>();
+            var field = text.gameObject.AddComponent<UniTextEditable>();
+            field.Behaviors.Add(new SingleLineBehavior());
+            field.Behaviors.Add(new LengthLimitBehavior { Limit = 8 });
+
+            var committed = Label("Draft is empty", 34, -255, -142, 500, Lilac, system: true);
+            var submitted = Label("Not submitted", 34, 255, -142, 500, Mint, system: true);
+            field.CompositionStateChanged += active =>
             {
-                hint.enabled = !active && string.IsNullOrEmpty(edit.Text);
-                state.Text = active ? "Choosing characters…" : "Press Enter to confirm";
+                hint.enabled = !active && field.Text.Length == 0;
+                prompt.Text = active ? "Choosing a candidate" : "Press Enter to submit";
             };
-            edit.ValueChanged += value =>
+            field.ValueChanged += value =>
             {
                 hint.enabled = value.Length == 0;
-                state.Text = "Press Enter to confirm";
-                state.Text = "Press Enter to confirm";
-                result.Text = "";
+                committed.Text = value.Length == 0 ? "Draft is empty" : "Draft   " + value;
+                submitted.Text = "Not submitted";
+                prompt.Text = "Press Enter to submit";
             };
-            edit.Submitted += value =>
+            field.Submitted += value =>
             {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    state.Text = "Choose a name first";
-                    return;
-                }
-                result.Text = "Welcome, " + value.Trim() + "!";
-                state.Text = "Pact sealed";
+                if (string.IsNullOrWhiteSpace(value)) { prompt.Text = "Choose a name first"; return; }
+                submitted.Text = "Submitted   " + value;
+                prompt.Text = "Name confirmed";
             };
+            ActionButton("Clear", 0, 235, () =>
+            {
+                field.Text = "";
+                hint.enabled = true;
+                committed.Text = "Draft is empty";
+                submitted.Text = "Not submitted";
+                prompt.Text = "Type a name with your IME";
+            });
         }
     }
 }
