@@ -2,6 +2,11 @@ using LightSide;
 using UnityEngine;
 using UnityEngine.UI;
 
+using UnityEngine.EventSystems;
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+using UnityEngine.InputSystem.UI;
+#endif
+
 namespace UniTextExamples
 {
     // Shared scene presentation. Each example keeps its UniText code in a separate file.
@@ -18,6 +23,21 @@ namespace UniTextExamples
         protected static readonly Color Paper = new Color32(255, 247, 226, 255);
         protected static readonly Color Jade = new Color32(128, 253, 228, 255);
         protected static readonly Color Secondary = new Color32(210, 220, 237, 255);
+
+        protected virtual bool ShadeFromBottom => false;
+
+        protected static void EnsureInput()
+        {
+            if (EventSystem.current == null)
+            {
+                var es = new GameObject("Input", typeof(EventSystem));
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+                es.AddComponent<InputSystemUIInputModule>();
+#else
+                es.AddComponent<StandaloneInputModule>();
+#endif
+            }
+        }
 
         protected virtual void Start()
         {
@@ -43,7 +63,7 @@ namespace UniTextExamples
             rt.sizeDelta = Vector2.zero;
             shade = new Texture2D(256, 1, TextureFormat.RGBA32, false);
             shade.wrapMode = TextureWrapMode.Clamp;
-            bool dialogue = this is TextAnimation;
+            bool dialogue = ShadeFromBottom;
             for (int i = 0; i < 256; i++)
             {
                 float f = Mathf.SmoothStep(1, 0, i / (dialogue ? 121f : 180f));
@@ -51,9 +71,9 @@ namespace UniTextExamples
             }
             shade.Apply();
             mask.texture = shade;
-            if (dialogue) rt.localRotation = Quaternion.Euler(0, 0, 90);
             if (dialogue)
             {
+                rt.localRotation = Quaternion.Euler(0, 0, 90);
                 rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
                 rt.sizeDelta = new Vector2(600, 4000);
             }

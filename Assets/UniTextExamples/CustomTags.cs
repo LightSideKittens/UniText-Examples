@@ -1,5 +1,6 @@
 using LightSide;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UniTextExamples
 {
@@ -7,12 +8,14 @@ namespace UniTextExamples
     public sealed partial class Bounce : GlyphParamModifier<float>
     {
         protected override string AttributeKey => "UniTextExamples.Bounce";
-        protected override float ResolveParams(in RangeApplyContext context) => 6f;
+        protected override float ResolveParams(in RangeApplyContext context) => 12f;
 
         protected override void OnGlyph(UniTextMeshGenerator mesh, int cluster,
             in float height, float phase)
         {
-            float rise = Mathf.Abs(Mathf.Sin(phase * 4f - cluster * 0.42f));
+            // Alternate the two sets of clusters. Each pair shares a baseline between jumps.
+            float beat = Mathf.Sin(phase * Mathf.PI * 2f);
+            float rise = Mathf.Max(0f, (cluster & 1) == 0 ? beat : -beat);
             mesh.OffsetQuad(mesh.faceBaseIdx, 0f, height * rise);
         }
     }
@@ -30,11 +33,26 @@ namespace UniTextExamples
             Line("+18%", -405, -67, 28, 100, Jade, true);
             Line("Critical chance", -311, -68, 21, 270, Secondary);
 
-            var effect = Line("", -405, -148, 25, 450, Paper);
+            var effect = Line("", -405, -150, 31, 460, Paper, true);
             effect.Styles.Add(Style.Tag(new Bounce(), "gust"));
             effect.Styles.Add(Style.Tag(new ColorModifier(), "jade", "#80FDE4"));
-            effect.Text = "Every third hit calls a <jade><gust>gale</gust></jade>.";
-            Line("Forged at the Shrine of Winds", -405, -203, 17, 430, Secondary);
+            EnsureInput();
+            var background = Box("Toggle tags", -316, -221, 178, 46, Gold);
+            background.raycastTarget = true;
+            var button = background.gameObject.AddComponent<Button>();
+            button.targetGraphic = background;
+            var action = Line("", -383, -221, 20, 160, Color.black, true);
+            bool styled = false;
+
+            void Show(bool enabled)
+            {
+                styled = enabled;
+                effect.Text = enabled ? "Cast <jade><gust>Gale Surge</gust></jade>" : "Cast Gale Surge";
+                action.Text = enabled ? "Remove tags" : "Apply tags";
+            }
+
+            button.onClick.AddListener(() => Show(!styled));
+            Show(false);
         }
     }
 }

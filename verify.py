@@ -17,3 +17,28 @@ for name in ['TextAnimation', 'Composition', 'CustomTags']:
         assert ids[guid].name == expected, (name, key)
     assert (root / 'Previews' / (name+'.webp')).is_file()
     print(name, 'OK')
+
+# A single attractive frame cannot demonstrate timing or state changes.
+def frame_count(path):
+    data = path.read_bytes()
+    assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', path
+    cursor = 12
+    count = 0
+    while cursor + 8 <= len(data):
+        chunk = data[cursor:cursor + 4]
+        size = int.from_bytes(data[cursor + 4:cursor + 8], 'little')
+        count += chunk == b'ANMF'
+        cursor += 8 + size + size % 2
+    assert cursor == len(data), path
+    return count
+
+readme = (root / 'README.md').read_text(encoding='utf-8')
+for scene in ('TextAnimation', 'CustomTags', 'Composition'):
+    clip = 'Previews/' + scene + '.webp'
+    assert clip in readme and frame_count(root / clip) > 2, scene
+    assert (root / 'Previews' / (scene+'-scene.webp')).is_file()
+    assert ('Assets/UniTextExamples/'+scene+'.cs') in readme
+for link in re.findall(r'\]\(([^)]+)\)', readme):
+    if not link.startswith(('https://', '#')):
+        assert (root / link).is_file(), link
+print('Animated previews and local README links OK')

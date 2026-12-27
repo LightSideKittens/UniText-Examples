@@ -1,9 +1,5 @@
 using LightSide;
 using UnityEngine;
-using UnityEngine.EventSystems;
-#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
-using UnityEngine.InputSystem.UI;
-#endif
 
 namespace UniTextExamples
 {
@@ -12,15 +8,7 @@ namespace UniTextExamples
         protected override void Start()
         {
             base.Start();
-            if (EventSystem.current == null)
-            {
-                var es = new GameObject("Input", typeof(EventSystem));
-#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
-                es.AddComponent<InputSystemUIInputModule>();
-#else
-                es.AddComponent<StandaloneInputModule>();
-#endif
-            }
+            EnsureInput();
             Line("S P I R I T     P A C T", -406, 170, 15, 405, Gold, true);
             Line("Name your fox", -409, 106, 54, 440, Paper, true);
             Line("Choose the name your companion will answer to.", -405, 52, 18, 465, Secondary);
@@ -43,11 +31,17 @@ namespace UniTextExamples
             edit.ValueChanged += value =>
             {
                 hint.enabled = value.Length == 0;
+                state.Text = "Press Enter to confirm";
+                state.Text = "Press Enter to confirm";
                 result.Text = "";
             };
             edit.Submitted += value =>
             {
-                if (string.IsNullOrWhiteSpace(value)) return;
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    state.Text = "Choose a name first";
+                    return;
+                }
                 result.Text = "Welcome, " + value.Trim() + "!";
                 state.Text = "Pact sealed";
             };
