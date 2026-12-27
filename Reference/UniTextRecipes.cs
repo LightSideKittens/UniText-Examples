@@ -133,6 +133,12 @@ public static class UniTextRecipes
         field.Behaviors.Add(new AutoValidateBehavior());
         field.Behaviors.Add(new SupportingTextDecorator());
     }
+    public static InputMaskBehavior Mask(UniTextEditable field)
+    {
+        var mask = new InputMaskBehavior { Pattern = "##/##" };
+        field.Behaviors.Add(mask);
+        return mask;
+    }
     public static void Counter(UniTextEditable field)
     {
         field.Behaviors.Add(new LengthLimitBehavior { Limit = 10 });

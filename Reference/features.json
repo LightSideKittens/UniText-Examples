@@ -700,10 +700,11 @@
       "group": "forms",
       "name": "Input masks",
       "description": "Guide structured input with a mask and test editing in the middle of a value.",
-      "guide": "https://unity.lightside.media/unitext/solutions/validate-input-unity",
+      "guide": "https://unity.lightside.media/unitext/solutions/input-mask-unity",
       "api": "https://unity.lightside.media/unitext/docs/api/InputMaskBehavior",
       "docs": "https://unity.lightside.media/unitext/docs/getting-started#behaviors",
-      "demo": "https://unity.lightside.media/en/unitext/demo#forms/checkout"
+      "demo": "https://unity.lightside.media/en/unitext/demo#forms/checkout",
+      "method": "public static InputMaskBehavior Mask(UniTextEditable field)\n{\n    var mask = new InputMaskBehavior { Pattern = \"##/##\" };\n    field.Behaviors.Add(mask);\n    return mask;\n}"
     },
     {
       "id": "numbers",
