@@ -36,7 +36,9 @@ namespace UniTextExamples
             rect.localPosition = new Vector3(0, 0, -3.4f);
             rect.sizeDelta = new Vector2(630, 240);
             rect.localScale = Vector3.one * 0.01f;
+            go.SetActive(false);
             label = go.AddComponent<UniTextWorld>();
+            label.RaycastTarget = false;
             label.Font = Display;
             label.FontSize = 136;
             label.WordWrap = false;
@@ -47,6 +49,7 @@ namespace UniTextExamples
             var decal = go.AddComponent<UniTextDecal>();
             decal.Receivers.Add(target.GetComponent<MeshFilter>());
             decal.SurfaceOffset = .01f;
+            go.SetActive(true);
 
             ActionButton("WRAP", -160, 278, () => label.Text = "WRAP");
             ActionButton("LIVE", 160, 278, () => label.Text = "LIVE");
